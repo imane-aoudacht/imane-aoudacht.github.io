@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Imane Aoudacht</title>
+<meta name="description" content="Imane Aoudacht, State Engineer in Cybersecurity (ENSA Tangier). Security operations and GRC: Microsoft Sentinel, Wazuh, ELK, Zabbix, incident investigation, malware analysis, ISO 27001 and ISO 27005 risk assessment.">
+<meta name="author" content="Imane Aoudacht">
+<meta name="theme-color" content="#100B1D">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Imane Aoudacht, Cybersecurity Engineer">
+<meta property="og:description" content="Security operations and governance, risk &amp; compliance. SOC labs with Microsoft Sentinel and Wazuh, malware analysis, ISMS and risk assessment with ISO 27001 and ISO 27005. Open to junior SOC and GRC roles and internships.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23100B1D'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%238B5CF6' stroke-width='3'/%3E%3Ctext x='32' y='40' font-family='Georgia,serif' font-size='22' fill='%23F5F3FF' text-anchor='middle'%3EIA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  elegant and technical: a junior engineer presenting real work, calm and precise
+   IDEA   the security cycle as an interactive map: every stage links to the work that proves it
+   PICTURE a wide loop in the hero, SOC lane on top, GRC lane beneath; select a stage to see the evidence
+   COLOUR plum-black ground, dark violet panels, violet for action, lavender for light and detail
+   TYPE   Fraunces light for the name and section titles, Hanken Grotesk for everything else
+   LAYOUT laptop: name left, intro and actions right, loop full width beneath; phone: stacked, loop turns vertical */
+:root{color-scheme:dark;--bg:#100B1D;--bg2:#1B1430;--card:#211936;--v:#8B5CF6;--v2:#A78BFA;--lav:#C4B5FD;--ink:#F5F3FF;--mut:#A49BBE;--soft:#DDD6F3;--line:rgba(167,139,250,.14);--line2:rgba(196,181,253,.28);--disp:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:radial-gradient(1100px 620px at 78% -8%,rgba(139,92,246,.20),transparent 62%),radial-gradient(900px 500px at -10% 38%,rgba(91,52,170,.12),transparent 60%),var(--bg);background-color:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3,h4{margin:0;font-weight:400;letter-spacing:-.02em}
+p{margin:0}
+:focus-visible{outline:2px solid var(--lav);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.band{padding-block:clamp(56px,8vw,112px)}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* navigation */
+.nav{position:sticky;top:0;z-index:20;background:rgba(16,11,29,.84);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:24px;height:68px}
+.prog{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--v),var(--lav))}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.mono{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--v);display:grid;place-items:center;font:400 16px/1 var(--disp)}
+.brand span:last-child{font-weight:500;font-size:15px}
+.links{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+.links a{display:block;padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--mut);font-size:15px;transition:color .2s,background .2s}
+.links a:hover,.links a[aria-current=true]{color:var(--ink);background:rgba(139,92,246,.12)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 20px;border-radius:10px;font:500 15px/1 var(--sans);text-decoration:none;cursor:pointer;border:1px solid transparent;transition:background .2s,border-color .2s,transform .2s}
+.btn.pri{background:var(--v);color:#fff}
+.btn.pri:hover{background:#7C4DEB}
+.btn.sec{border-color:var(--line2);color:var(--ink);background:transparent}
+.btn.sec:hover{background:rgba(139,92,246,.12);border-color:var(--v2)}
+.btn.sm{min-height:44px;padding:0 16px;font-size:14px}
+.menu{display:none;width:44px;height:44px;border-radius:10px;border:1px solid var(--line2);background:transparent;color:var(--ink);place-items:center;cursor:pointer}
+
+/* hero */
+.hero{padding-top:clamp(40px,6vw,84px);padding-bottom:clamp(40px,6vw,72px)}
+.top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:end}
+.avail{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 12px;border-radius:999px;border:1px solid var(--line2);background:rgba(139,92,246,.08);font-size:14px;color:var(--lav)}
+.avail i{width:8px;height:8px;border-radius:50%;background:var(--lav);box-shadow:0 0 0 4px rgba(196,181,253,.16)}
+h1{font:300 clamp(52px,8.4vw,104px)/.98 var(--disp);letter-spacing:-.035em;margin:22px 0;text-wrap:balance}
+.role{font-size:clamp(19px,2vw,22px);line-height:1.35;font-weight:500}
+.role span{display:block;color:var(--v2);font-weight:400}
+.intro{font-size:18px;color:var(--soft);max-width:34em}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.social{display:flex;gap:8px;margin-top:20px}
+.social a{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;color:var(--mut);border:1px solid var(--line)}
+.social a:hover{color:var(--ink);border-color:var(--line2);background:rgba(139,92,246,.08)}
+.pipe{margin:clamp(36px,5vw,56px) 0 0;border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,#1B1430,#140E25);position:relative;overflow:hidden}
+.pipe::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:32px 32px;-webkit-mask-image:radial-gradient(ellipse 75% 85% at 45% 40%,#000 35%,transparent 100%);mask-image:radial-gradient(ellipse 75% 85% at 45% 40%,#000 35%,transparent 100%);opacity:.7;pointer-events:none}
+.fig{position:relative;min-height:370px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font-family:var(--sans)}
+.nd{cursor:pointer;outline:none}
+.nd .sh{transition:stroke .2s,stroke-width .2s}
+.nd:hover .sh{stroke:#E9E3FF;stroke-opacity:1}
+.nd.on .sh{stroke:#E9E3FF;stroke-opacity:1;stroke-width:2.5}
+.nd .halo{opacity:0;transition:opacity .25s}
+.nd.on .halo,.nd:focus-visible .halo{opacity:1}
+.hint{position:relative;padding:0 24px 12px;font-size:14px;color:var(--mut)}
+.stage{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px 40px;margin:0 16px 16px;padding:20px 24px;border-radius:14px;background:rgba(16,11,29,.7);border:1px solid var(--line2)}
+.stage h3{font:400 26px/1.15 var(--disp)}
+.lane{display:block;font-size:14px;color:var(--v2);margin-bottom:6px}
+.stage p{color:var(--soft);margin-top:8px}
+.stage h4,.used h4{margin:0 0 10px;font:500 14px/1.3 var(--sans);letter-spacing:0;color:var(--lav)}
+.stage .ev{color:var(--mut);font-size:15px;margin:0 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:rgba(139,92,246,.10);color:var(--ink);font:500 14px/1.2 var(--sans);cursor:pointer;text-decoration:none;transition:background .2s,border-color .2s}
+.chip:hover{background:rgba(139,92,246,.24);border-color:var(--v2)}
+
+/* section heads */
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px 48px;align-items:end;margin-bottom:40px}
+h2{font:300 clamp(36px,4.4vw,52px)/1.05 var(--disp)}
+.lead{color:var(--mut);font-size:17px;max-width:36em}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
+.about h2{margin-bottom:24px}
+.about p{font-size:18px;color:var(--soft);max-width:36em}
+.about p+p{margin-top:16px}
+.facts{margin:0;border:1px solid var(--line);border-radius:18px;background:var(--bg2);padding:8px 24px}
+.facts div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.facts div:last-child{border-bottom:0}
+.facts dt{color:var(--mut);font-size:14px;padding-top:2px}
+.facts dd{margin:0;font-size:15px}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.sk{border:1px solid var(--line);border-radius:16px;background:var(--bg2);padding:24px}
+.sk.main{background:linear-gradient(160deg,rgba(139,92,246,.20),rgba(139,92,246,.04) 60%),var(--bg2);border-color:var(--line2)}
+.sk h3{display:flex;align-items:center;gap:12px;font:500 17px/1.3 var(--sans);letter-spacing:0;margin-bottom:16px}
+.sk h3 .ic{color:var(--lav);width:22px;height:22px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.tags li{padding:6px 11px;border-radius:8px;background:rgba(196,181,253,.07);border:1px solid var(--line);font-size:14px;color:#E4DEF7;white-space:nowrap}
+.tags li.has{padding:0;border-color:var(--line2);background:rgba(139,92,246,.12)}
+.tags li.has button{display:flex;align-items:center;gap:7px;padding:6px 11px;border:0;background:none;color:inherit;font:inherit;cursor:pointer;border-radius:8px}
+.tags li.has button::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--lav)}
+.tags li.has:hover{border-color:var(--v2)}
+.tags li.has.sel{background:var(--v);border-color:var(--v);color:#fff}
+.tags li.has.sel button::after{background:#fff}
+.used{margin-top:16px;padding:18px 22px;border:1px dashed var(--line2);border-radius:14px;color:var(--mut);display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;min-height:72px}
+.used strong{color:var(--ink);font-weight:500}
+
+/* projects */
+.filt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.filt button{min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--soft);font:500 14px/1 var(--sans);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.filt button span{color:var(--mut);margin-left:6px}
+.filt button:hover{border-color:var(--v2)}
+.filt button[aria-pressed=true]{background:var(--v);border-color:var(--v);color:#fff}
+.filt button[aria-pressed=true] span{color:#E9E3FF}
+.projs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.pc{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:20px;background:var(--bg2);overflow:hidden;transition:border-color .25s,transform .25s}
+.pc:hover{border-color:var(--line2);transform:translateY(-2px)}
+.pc[hidden]{display:none}
+.pc.flag{background:linear-gradient(180deg,#231A3B,#1B1430 55%)}
+.viz{position:relative;height:170px;border-bottom:1px solid var(--line);background:#160F28;flex:none}
+.flag .viz{background:radial-gradient(ellipse at 60% 50%,rgba(139,92,246,.18),transparent 70%),#160F28}
+.viz::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:24px 24px;opacity:.55}
+.viz svg{position:absolute;inset:0;width:100%;height:100%}
+.pc.wide{grid-column:1/-1;flex-direction:row}
+.pc.wide .viz{flex:0 0 44%;height:auto;min-height:280px;border-bottom:0;border-right:1px solid var(--line)}
+.pb{display:flex;flex-direction:column;gap:14px;padding:24px;flex:1}
+.cat{font-size:14px;color:var(--v2)}
+.pc h3{font:400 clamp(22px,2.2vw,26px)/1.2 var(--disp)}
+.pc p{color:var(--mut)}
+.key{display:flex;gap:10px;align-items:flex-start;padding:11px 14px;border-radius:10px;background:rgba(196,181,253,.07);border:1px solid var(--line);font-size:15px;color:#ECE7FF}
+.key .ic{color:var(--lav);width:18px;height:18px;margin-top:3px}
+.pa{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:6px}
+
+/* experience */
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:calc(9.5em + 7px);top:10px;bottom:10px;width:1px;background:var(--line2)}
+.job{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:40px;padding-bottom:44px;position:relative}
+.job:last-child{padding-bottom:0}
+.job::before{content:"";position:absolute;left:calc(9.5em + 2px);top:7px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--v)}
+.when{font-size:14px;color:var(--mut);padding-top:2px;white-space:nowrap}
+.job h3{font:500 20px/1.3 var(--sans);letter-spacing:-.01em}
+.org{color:var(--v2);margin:4px 0 14px;font-size:15px}
+.job ul{margin:0 0 16px;padding-left:18px;color:var(--soft);max-width:46em;list-style:disc}
+.job li+li{margin-top:6px}
+.job li::marker{color:var(--v)}
+.job .tags{padding:0;margin:0;list-style:none}
+.job .tags li{margin-top:0}
+.more{margin:0 0 16px;max-width:46em;border:1px solid var(--line);border-radius:12px;background:var(--bg2)}
+.more summary{cursor:pointer;padding:12px 16px;font-size:15px;color:var(--lav);list-style:none;display:flex;align-items:center;gap:8px}
+.more summary::-webkit-details-marker{display:none}
+.more summary::before{content:"+";width:18px;text-align:center;font-size:18px;line-height:1}
+.more[open] summary::before{content:"−"}
+.more ul{margin:0;padding:0 16px 14px 36px}
+
+/* education */
+.edu{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}
+.ed{border:1px solid var(--line);border-radius:16px;background:var(--bg2);padding:24px;display:flex;gap:16px;align-items:flex-start}
+.ed .ic{color:var(--lav);width:24px;height:24px;margin-top:2px}
+.ed h3{font:500 17px/1.35 var(--sans);letter-spacing:0}
+.ed p{color:var(--mut);font-size:15px;margin-top:4px}
+.ed ul{margin:8px 0 0;padding-left:18px;color:var(--soft);font-size:15px}
+
+/* contact */
+.contact{background:linear-gradient(180deg,transparent,rgba(139,92,246,.10)),var(--bg2);border-top:1px solid var(--line)}
+.cgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.cgrid h2{margin-bottom:20px;max-width:12em;text-wrap:balance}
+.cgrid p{font-size:18px;color:var(--soft);max-width:30em}
+.clist{list-style:none;margin:0;padding:0;border:1px solid var(--line2);border-radius:18px;background:rgba(16,11,29,.55)}
+.clist li{display:flex;align-items:center;gap:16px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.clist li:last-child{border-bottom:0}
+.clist .ic{color:var(--lav)}
+.clist small{display:block;color:var(--mut);font-size:13px}
+.clist a{text-decoration:none;overflow-wrap:anywhere}
+.clist a:hover{text-decoration:underline;text-underline-offset:3px}
+.cv{flex:1}
+.copy{min-height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--line2);background:transparent;color:var(--ink);font:500 13px/1 var(--sans);cursor:pointer;white-space:nowrap}
+.copy:hover{background:rgba(139,92,246,.12)}
+footer{border-top:1px solid var(--line);padding-block:28px;color:var(--mut);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px}
+footer strong{color:var(--ink);font-weight:500}
+footer .social{margin:0 0 0 auto}
+
+/* project dialog */
+dialog{width:min(860px,calc(100% - 32px));max-height:calc(100% - 48px);padding:0;border:1px solid var(--line2);border-radius:20px;background:#1B1430;color:var(--ink)}
+dialog::backdrop{background:rgba(8,5,16,.74);backdrop-filter:blur(4px)}
+.dh{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;gap:16px;padding:24px 28px 16px;background:#1B1430;border-bottom:1px solid var(--line)}
+.dh h3{font:400 clamp(24px,3vw,30px)/1.15 var(--disp);margin-top:6px}
+.x{width:44px;height:44px;flex:none;border-radius:10px;border:1px solid var(--line2);background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.db{padding:20px 28px 28px;display:grid;gap:24px}
+.db p{color:var(--soft)}
+.db h4{margin:0 0 12px;font:500 15px/1.3 var(--sans);letter-spacing:0;color:var(--lav)}
+.db ol,.db ul.lst{margin:0;padding-left:22px;display:grid;gap:8px;color:var(--soft)}
+.db li::marker{color:var(--v2)}
+.db .tags{display:flex;padding:0;gap:8px}
+.flow{display:flex;align-items:stretch;gap:6px}
+.fs{flex:1 1 0;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:12px;border-radius:10px;background:#211936;border:1px solid var(--line2);font-size:14px;line-height:1.35;text-align:center}
+.fs.grp span{display:block;padding:6px 4px;border-radius:6px;background:rgba(196,181,253,.07)}
+.fs:last-child{border-color:var(--v);background:#2A1F47}
+.fa{align-self:center;color:var(--v2);display:grid;place-items:center}
+.note{padding:12px 16px;border-radius:10px;background:rgba(196,181,253,.07);border:1px solid var(--line);font-size:14px;color:var(--mut)}
+
+/* motion: hero entrance, guided tour of the cycle, scroll reveals, living project visuals */
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes up{from{transform:translateY(105%)}}
+@keyframes fade{from{opacity:0}}
+@keyframes ping{75%,100%{transform:scale(2.6);opacity:0}}
+@keyframes draw{from{stroke-dasharray:3000;stroke-dashoffset:3000}to{stroke-dasharray:3000;stroke-dashoffset:0}}
+@keyframes nodeIn{from{opacity:0;transform:scale(.5)}}
+@keyframes halo{50%{transform:scale(1.14);opacity:.5}}
+@keyframes flow{to{stroke-dashoffset:-360}}
+@keyframes pl{50%{transform:scale(1.16);opacity:.7}}
+@keyframes gl{50%{stroke-opacity:.6}}
+@keyframes hot{50%{fill-opacity:.4}}
+@keyframes scan{from{transform:translateX(-100%)}to{transform:translateX(340%)}}
+@keyframes dlgIn{from{opacity:0;transform:translateY(20px) scale(.97)}}
+@keyframes dlgOut{to{opacity:0;transform:translateY(12px) scale(.98)}}
+.avail{animation:rise .7s cubic-bezier(.2,.7,.2,1) .05s both}
+.avail i{position:relative}
+.avail i::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--lav);animation:ping 2.4s cubic-bezier(0,0,.2,1) 1.2s infinite}
+h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.1em .02em .08em;margin:-.1em -.02em -.08em}
+h1 .w>span{display:inline-block;animation:up 1s cubic-bezier(.2,.75,.15,1) .12s both}
+h1 .w+.w>span{animation-delay:.24s}
+.role{animation:rise .7s cubic-bezier(.2,.7,.2,1) .36s both}
+.intro{animation:rise .7s cubic-bezier(.2,.7,.2,1) .44s both}
+.hero .acts{animation:rise .7s cubic-bezier(.2,.7,.2,1) .52s both}
+.hero .social{animation:rise .7s cubic-bezier(.2,.7,.2,1) .6s both}
+.pipe{animation:rise .9s cubic-bezier(.2,.7,.2,1) .5s both}
+.rot{min-height:1.35em;transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
+.rot.out{opacity:0;transform:translateY(-.45em)}
+.rot.pre{opacity:0;transform:translateY(.45em);transition:none}
+.fig.boot #loop{animation:draw 1.9s cubic-bezier(.6,.1,.2,1) .45s both}
+.fig.boot .nd{animation:nodeIn .6s cubic-bezier(.2,.9,.3,1.25) both;animation-delay:calc(.5s + var(--i,0)*.11s)}
+.nd,.nd .halo{transform-box:fill-box;transform-origin:center}
+.fig.boot>svg>text{animation:fade .8s .7s both}
+.fig.boot>svg>circle[r="3.5"]{animation:fade .6s 2s both}
+.nd.on .halo{animation:halo 2.6s ease-in-out infinite}
+.hint{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.tour{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--lav);font:500 13px/1 var(--sans);cursor:pointer;transition:background .2s,border-color .2s}
+.tour:hover{background:rgba(139,92,246,.12);border-color:var(--v2)}
+.stage{position:relative}
+.sbar{position:absolute;left:20px;right:20px;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--v),var(--lav));transform:scaleX(0);transform-origin:left;opacity:0;transition:opacity .3s}
+.stage.auto .sbar{opacity:1}
+.stage.sw>div{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
+.stage.sw>div+div{animation-delay:.07s}
+.stage.sw .chip{animation:rise .45s cubic-bezier(.2,.7,.2,1) .14s backwards}
+.stage.sw .chip:nth-child(2){animation-delay:.2s}
+.stage.sw .chip:nth-child(3){animation-delay:.26s}
+.stage.sw .chip:nth-child(4){animation-delay:.32s}
+.nav nav{position:relative}
+.links{position:relative;z-index:1}
+.ink{position:absolute;left:0;top:0;width:0;height:0;border-radius:8px;background:rgba(139,92,246,.16);opacity:0;pointer-events:none;transition:transform .5s cubic-bezier(.2,.8,.2,1),width .5s cubic-bezier(.2,.8,.2,1),opacity .3s}
+@media(min-width:761px){.has-ink .links a[aria-current=true]{background:transparent}}
+@media(max-width:760px){.ink{display:none}}
+.glow{position:fixed;left:0;top:0;width:640px;height:640px;margin:-320px 0 0 -320px;border-radius:50%;background:radial-gradient(closest-side,rgba(139,92,246,.12),rgba(139,92,246,0));pointer-events:none;z-index:-1;opacity:0;transition:opacity .6s}
+.glow.on{opacity:1}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn.pri{position:relative;overflow:hidden}
+.btn.pri::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.22) 50%,transparent 70%);transform:translateX(-120%);transition:transform .75s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.btn.pri:hover::after{transform:translateX(120%)}
+.social a{transition:color .2s,border-color .2s,background .2s,transform .25s}
+.social a:hover{transform:translateY(-2px)}
+.tags li.has{transition:transform .2s,border-color .2s,background .2s}
+.tags li.has:hover{transform:translateY(-2px)}
+.sk{transition:border-color .3s}
+.sk:hover{border-color:var(--line2)}
+.used.sw>*{animation:rise .45s cubic-bezier(.2,.7,.2,1) backwards}
+.used.sw>*:nth-child(2){animation-delay:.06s}
+.used.sw>*:nth-child(3){animation-delay:.12s}
+.used.sw>*:nth-child(4){animation-delay:.18s}
+.used.sw>*:nth-child(5){animation-delay:.24s}
+.pc{position:relative;--mx:50%;--my:30%}
+.pc::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(480px circle at var(--mx) var(--my),rgba(167,139,250,.10),transparent 45%);opacity:0;transition:opacity .35s}
+.pc:hover::after{opacity:1}
+.pc.pop{animation:rise .5s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:var(--d,0s)}
+.viz{overflow:hidden}
+.viz svg{transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.pc:hover .viz svg{transform:scale(1.035)}
+.viz::after{content:"";position:absolute;top:0;bottom:0;left:0;width:30%;background:linear-gradient(90deg,transparent,rgba(196,181,253,.10),transparent);transform:translateX(-100%);pointer-events:none}
+.pc:hover .viz::after{animation:scan 1.3s cubic-bezier(.4,0,.2,1)}
+.viz path[stroke-dasharray]{animation:flow 18s linear infinite}
+.viz .pl{animation:pl 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.viz .gl{animation:gl 2.6s ease-in-out infinite}
+.viz .hot{animation:hot 2.6s ease-in-out infinite}
+.tl::after{content:"";position:absolute;left:calc(9.5em + 7px);top:10px;bottom:10px;width:1px;background:linear-gradient(var(--v),var(--v2));transform:scaleY(var(--tl,0));transform-origin:top}
+.job::before{z-index:1;transition:background .4s,box-shadow .4s}
+.job.lit::before{background:var(--v);box-shadow:0 0 0 5px rgba(139,92,246,.18)}
+dialog[open]{animation:dlgIn .42s cubic-bezier(.2,.8,.2,1)}
+dialog.closing{animation:dlgOut .2s ease-in forwards}
+.db>*{animation:rise .55s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(.1s + var(--i,0)*.06s)}
+.flow>*{animation:rise .5s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(.28s + var(--j,0)*.06s)}
+.flow>.fa{animation-name:fade}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+::view-transition-group(*){animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+@media(max-width:600px){.tl::after{display:none}}
+@media print{.rv{opacity:1;transform:none}.glow{display:none}}
+
+@media(max-width:900px){.top,.about,.cgrid,.head{grid-template-columns:minmax(0,1fr)}.head{align-items:start;gap:16px}.skills{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.links,.nav .btn{display:none}.menu{display:grid}.nav.open .links{display:flex;flex-direction:column;position:absolute;left:0;right:0;top:68px;padding:12px max(5vw,16px) 20px;background:#140E25;border-bottom:1px solid var(--line)}.nav.open .links a{padding:14px 12px;font-size:16px}.projs,.edu{grid-template-columns:minmax(0,1fr)}.pc.wide{flex-direction:column}.pc.wide .viz{flex:none;height:190px;min-height:0;border-right:0;border-bottom:1px solid var(--line)}.flow{flex-direction:column}.fa{transform:rotate(90deg)}}
+@media(max-width:720px){.fig{min-height:530px}}
+@media(max-width:600px){.skills{grid-template-columns:minmax(0,1fr)}.tl::before{display:none}.job{grid-template-columns:minmax(0,1fr);gap:6px;padding-left:22px}.job::before{left:0;top:5px}.facts div{grid-template-columns:minmax(0,1fr);gap:2px}.facts{padding:4px 20px}.acts .btn{flex:1}.pb,.sk,.ed,.stage{padding:20px}.stage{margin:0 12px 12px}.db,.dh{padding-left:20px;padding-right:20px}footer .social{margin-left:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}.pc:hover,.btn:hover,.social a:hover,.tags li.has:hover,.pc:hover .viz svg{transform:none}}
+</style>
+</head>
+<body>
+<div class="glow" id="glow" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.1-1.3-.3-2.5-1-3.5.3-1.2.3-2.4 0-3.5 0 0-1 0-3 1.5a14 14 0 0 0-8 0C6 2 5 2 5 2c-.3 1.2-.3 2.4 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.4.5-.7 1-.9 1.7-.2.6-.2 1.2-.1 1.8v4"/><path d="M9 18c-4.5 2-5-2-7-2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-network" viewBox="0 0 24 24"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/><path d="M6 6h.01M6 18h.01"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 15 2 2 4-4"/></symbol>
+  <symbol id="i-bug" viewBox="0 0 24 24"><path d="m8 2 1.9 1.9M14.1 3.9 16 2"/><path d="M9 7.1v-1a3 3 0 1 1 6 0v1"/><path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6"/><path d="M12 20v-9M6.5 9C4.6 8.8 3 7.1 3 5M6 13H2M3 21c0-2.1 1.7-3.9 3.8-4M21 5c0 2.1-1.6 3.8-3.5 4M22 13h-4M17.2 17c2.1.1 3.8 1.9 3.8 4"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></symbol>
+  <symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-2.5a2 2 0 0 0-1.9 1.5l-2.4 8.3a.3.3 0 0 1-.4 0L9.2 2.2a.3.3 0 0 0-.4 0L6.4 10.5A2 2 0 0 1 4.5 12H2"/></symbol>
+  <symbol id="i-radar" viewBox="0 0 24 24"><path d="M19.1 4.9A10 10 0 0 0 7 3.3"/><path d="M2.3 9.6A10 10 0 1 0 21.3 8.4"/><path d="M16.2 7.8A6 6 0 1 0 8.2 16.7"/><path d="M18 11.7a6 6 0 0 1-2.2 5"/><circle cx="12" cy="12" r="2"/><path d="m13.4 10.6 5.7-5.7"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><path d="m21 21-4.6-4.6"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M9 13h6M9 17h4"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.3 19a10 10 0 1 1 17.4 0"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M21.4 10.9a1 1 0 0 0 0-1.8l-8.6-3.9a2 2 0 0 0-1.6 0L2.6 9.1a1 1 0 0 0 0 1.8l8.6 3.9a2 2 0 0 0 1.6 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.5 12.9 17 22l-5-3-5 3 1.5-9.1"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="Imane Aoudacht, back to top"><span class="mono">IA</span><span>Imane Aoudacht</span></a>
+    <nav aria-label="Main">
+      <ul class="links" id="links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn sec sm" href="#contact">Let's connect</a>
+    <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="links"><svg class="ic"><use href="#i-menu"/></svg></button>
+  </div>
+  <div class="prog" id="prog"></div>
+</header>
+
+<main>
+<section class="hero wrap" id="home">
+  <div class="top">
+    <div>
+      <span class="avail"><i></i>Open to opportunities, available now</span>
+      <h1><span class="w"><span>Imane</span></span> <span class="w"><span>Aoudacht</span></span></h1>
+      <p class="role">Cybersecurity Engineer<span class="rot" id="rot">Security Operations &amp; GRC</span></p>
+    </div>
+    <div>
+      <p class="intro">My work covers both sides of security: detecting and investigating threats, and managing risk and compliance. I've built SOC labs with Microsoft Sentinel, Wazuh, ELK and Zabbix, written custom detection rules, analysed malware, and run an ISMS and risk assessment project based on ISO 27001 and ISO 27005. I'm looking for my first role in security operations or GRC.</p>
+      <div class="acts">
+        <a class="btn pri" href="#projects">View projects</a>
+        <a class="btn sec" href="#contact">Contact me</a>
+        <a class="btn sec" data-cv href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#i-down"/></svg>Download CV</a>
+      </div>
+      <div class="social">
+        <a href="https://www.linkedin.com/in/imane-aoudacht-99420a297/" target="_blank" rel="noopener" aria-label="LinkedIn profile"><svg class="ic"><use href="#i-linkedin"/></svg></a>
+        <a href="#" data-gh target="_blank" rel="noopener" aria-label="GitHub profile"><svg class="ic"><use href="#i-github"/></svg></a>
+        <a href="mailto:aoudacht.imane1@gmail.com" aria-label="Email aoudacht.imane1@gmail.com"><svg class="ic"><use href="#i-mail"/></svg></a>
+      </div>
+    </div>
+  </div>
+  <div class="pipe">
+    <div class="fig boot" id="pipe"><svg role="group" aria-label="Security cycle. Security operations: telemetry, SIEM, alert triage, investigation, incident report. Governance, risk and compliance: risk assessment, security controls, ISMS. Select a stage to see where I practised it."></svg></div>
+    <p class="hint"><span>Select a stage of the cycle to see where I practised it.</span><button class="tour" id="tour" type="button" hidden>Pause the tour</button></p>
+    <div class="stage" aria-live="polite">
+      <div><span class="lane" id="stLane"></span><h3 id="stName"></h3><p id="stDesc"></p></div>
+      <div><h4>Where I practised it</h4><p class="ev" id="stEv"></p><div class="chips" id="stProj"></div></div>
+      <span class="sbar" id="stBar" aria-hidden="true"></span>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="about" style="padding-top:clamp(32px,5vw,64px)">
+  <div class="wrap about">
+    <div>
+      <h2>About</h2>
+      <p>I'm a State Engineer in Cybersecurity, graduated from ENSA Tangier in 2026. I work across two sides of security: operations, where logs come in, detections fire and alerts get investigated, and governance, where risks are assessed and controls are chosen and documented.</p>
+      <p>I've practised operations end to end in four monitoring labs, one in the cloud and three fully open source, and taken malware apart in a sandbox. On the governance side, I ran an ISMS project built on ISO 27001, ISO 27002 and ISO 27005, with EBIOS RM training on top. Two internships, in PKI engineering and in security R&amp;D, completed the picture.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Looking for</dt><dd>SOC Analyst L1, GRC and junior cybersecurity analyst roles, internships and pre-employment internships</dd></div>
+      <div><dt>Availability</dt><dd>Immediately</dd></div>
+      <div><dt>Based in</dt><dd>Morocco. Open to relocation and international opportunities</dd></div>
+      <div><dt>Education</dt><dd>State Engineer Degree in Cybersecurity, ENSA Tangier, 2026</dd></div>
+      <div><dt>Languages</dt><dd>Arabic (native), French (C1), English (C1), Spanish (A2)</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band" id="skills" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><h2>Skills</h2><p class="lead">Highlighted skills are clickable: select one to see the project or internship where I used it.</p></div>
+    <div class="skills" id="skillGrid"></div>
+    <div class="used" id="used" aria-live="polite">Select a highlighted skill above to see the evidence behind it.</div>
+  </div>
+</section>
+
+<section class="band" id="projects" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><h2>Projects</h2><p class="lead">Seven case studies across security operations, malware analysis and governance, risk &amp; compliance. Open one for the goal, the architecture and what I did, step by step.</p></div>
+    <div class="filt" id="filt" role="group" aria-label="Filter projects"></div>
+    <div class="projs" id="projGrid"></div>
+  </div>
+</section>
+
+<section class="band" id="experience" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><h2>Experience</h2><p class="lead">Two engineering internships, in Morocco and with an R&amp;D team in France.</p></div>
+    <ol class="tl">
+      <li class="job">
+        <span class="when">Mar – Jul 2026</span>
+        <div>
+          <h3>Security R&amp;D Intern, final-year project</h3>
+          <p class="org">Caplogy R&amp;D, Paris, France (remote)</p>
+          <ul>
+            <li>Built a comparative framework evaluating privacy mechanisms on security, compatibility and cost criteria.</li>
+            <li>Implemented cryptographic mechanisms (stealth addresses, zk-SNARKs) and analysed their security.</li>
+          </ul>
+          <details class="more"><summary>Technical details</summary>
+            <ul>
+              <li>Designed and implemented a stealth-address protocol (ERC-5564/6538) using elliptic-curve cryptography (secp256k1).</li>
+              <li>Built zk-SNARK circuits in Circom 2.0 with Groth16 proofs (SnarkJS) and on-chain verification in Solidity, then benchmarked performance against published literature.</li>
+              <li>Compared stealth addresses, mixers, ring signatures and zero-knowledge proofs on security, compatibility and cost.</li>
+            </ul>
+          </details>
+          <ul class="tags"><li>Applied cryptography</li><li>Security evaluation</li><li>R&amp;D</li></ul>
+        </div>
+      </li>
+      <li class="job">
+        <span class="when">Jun – Aug 2025</span>
+        <div>
+          <h3>Security Engineering Intern</h3>
+          <p class="org">Nevo Technologies, Rabat, Morocco</p>
+          <ul>
+            <li>Deployed a secure e-signature platform (SigningHub, Ascertia ADSS Server).</li>
+            <li>Managed the PKI infrastructure and the X.509 certificate lifecycle.</li>
+            <li>Administered a hybrid Windows and Linux environment on VMware.</li>
+            <li>Implemented encryption mechanisms aligned with international security standards.</li>
+          </ul>
+          <ul class="tags"><li>PKI</li><li>X.509 certificates</li><li>Windows</li><li>Linux</li><li>VMware</li></ul>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="education" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><h2>Education</h2><p class="lead">Engineering degree and complementary training.</p></div>
+    <div class="edu">
+      <div class="ed"><svg class="ic"><use href="#i-cap"/></svg><div><h3>State Engineer Degree in Cybersecurity</h3><p>ENSA Tangier, Abdelmalek Essaadi University, 2021 – 2026</p></div></div>
+      <div class="ed"><svg class="ic"><use href="#i-award"/></svg><div><h3>Complementary training</h3><ul><li>Cisco Networking Academy: CCNA 1 to 3, Network Security, Introduction to Cybersecurity</li><li>OpenClassrooms: EBIOS RM</li></ul></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap cgrid">
+    <div>
+      <h2>Looking for a junior SOC or GRC analyst?</h2>
+      <p>I'm available now for SOC analyst, GRC and junior cybersecurity roles, as well as internships. Email is the fastest way to reach me.</p>
+      <div class="acts">
+        <a class="btn pri" href="mailto:aoudacht.imane1@gmail.com?subject=Opportunity%20for%20Imane%20Aoudacht">Send me an email</a>
+        <a class="btn sec" data-cv href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#i-down"/></svg>Download CV</a>
+      </div>
+    </div>
+    <ul class="clist">
+      <li><svg class="ic"><use href="#i-mail"/></svg><div class="cv"><small>Email</small><a href="mailto:aoudacht.imane1@gmail.com">aoudacht.imane1@gmail.com</a></div><button class="copy" id="copy" type="button">Copy</button></li>
+      <li><svg class="ic"><use href="#i-linkedin"/></svg><div class="cv"><small>LinkedIn</small><a href="https://www.linkedin.com/in/imane-aoudacht-99420a297/" target="_blank" rel="noopener">linkedin.com/in/imane-aoudacht</a></div></li>
+      <li data-gh-row><svg class="ic"><use href="#i-github"/></svg><div class="cv"><small>GitHub</small><a href="#" data-gh target="_blank" rel="noopener" id="ghText">github.com</a></div></li>
+      <li><svg class="ic"><use href="#i-pin"/></svg><div class="cv"><small>Location</small>Morocco, open to relocation</div></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><strong>Imane Aoudacht</strong>, Cybersecurity Engineer</span>
+    <span>© 2026 Imane Aoudacht</span>
+    <div class="social">
+      <a href="https://www.linkedin.com/in/imane-aoudacht-99420a297/" target="_blank" rel="noopener" aria-label="LinkedIn profile"><svg class="ic"><use href="#i-linkedin"/></svg></a>
+      <a href="#" data-gh target="_blank" rel="noopener" aria-label="GitHub profile"><svg class="ic"><use href="#i-github"/></svg></a>
+      <a href="mailto:aoudacht.imane1@gmail.com" aria-label="Email"><svg class="ic"><use href="#i-mail"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dTitle">
+  <div class="dh"><div><span class="cat" id="dCat"></span><h3 id="dTitle"></h3></div><button class="x" id="dClose" type="button" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button></div>
+  <div class="db" id="dBody"></div>
+</dialog>
+
+<script>
+{
+// ---- Settings: fill these in once the files exist, empty values hide the buttons ----
+const GITHUB_PROFILE = "https://github.com/imane-aoudacht";            // e.g. "https://github.com/imane-aoudacht"
+const CV_FILE = "CV_Imane_Aoudacht.pdf";                   // e.g. "CV_Imane_Aoudacht.pdf" placed next to index.html
+const REPOS = { wazuhlab: "", sentinel: "", opensoc: "", zabbix: "", isms: "", android: "", ransom: "" };
+const REPORTS = { wazuhlab: "Rapport_SOC_Wazuh_Imane_Aoudacht.pdf" };  // e.g. "Rapport_SOC_Wazuh_Imane_Aoudacht.pdf" placed next to index.html
+
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const use = (id, cls = "ic") => `<svg class="${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+const MO = !matchMedia("(prefers-reduced-motion: reduce)").matches, FINE = matchMedia("(hover: hover) and (pointer: fine)").matches;
+const replay = (el, c = "sw") => { if (!MO || !el) return; el.classList.remove(c); void el.offsetWidth; el.classList.add(c); };
+const tags = a => `<ul class="tags">${a.map(t => `<li>${esc(t)}</li>`).join("")}</ul>`;
+
+// ---- Projects: only facts from the CV ----
+const PROJECTS = [
+  { id: "wazuhlab", g: "soc", flag: true, cat: "Security operations, detection engineering", title: "Wazuh SOC Lab: Detection, Response & Incident Reports",
+    sum: "A self-hosted Wazuh SIEM watching a Windows 10 and an Ubuntu endpoint with Sysmon and file integrity monitoring. I simulated attacks, wrote my own detection rules, blocked the attacker with Active Response and wrote the incident reports.",
+    key: "Custom rules for SSH brute force and Guest account activation, with the attacking IP blocked by Active Response",
+    goal: "Run the whole analyst loop in my own lab: collect endpoint telemetry, simulate attacker activity, detect it with built-in and custom rules, respond, and report.",
+    flow: [["Windows 10: Wazuh agent, Sysmon, FIM", "Ubuntu: Wazuh agent, Sysmon for Linux, FIM"], "Wazuh manager: rules and full archives", "Custom rules: Guest account, SSH brute force", "Active Response: firewall-drop", "Dashboard and incident reports"],
+    det: ["Deployed a Wazuh server (manager, indexer, dashboard) on Ubuntu 24.04 and enabled full event archiving, so every event can be searched, not only alerts.", "Enrolled Windows 10 and Ubuntu agents, installed Sysmon on both and configured the Windows agent to collect the Sysmon channel.", "Simulated attacker activity on Windows (account discovery, Guest account activation, new admin account, failed logons) and found the related account-management Event IDs (4720, 4722, 4724, 4726, 4732, 4733, 4738) in Wazuh, mapped to MITRE ATT&CK.", "Built a SOC dashboard: failed Windows logons, account changes over time and failed SSH authentications.", "Configured real-time file integrity monitoring on sensitive folders; file modifications and deletions were detected on both systems.", "Wrote two custom rules: Guest account enabled (Event ID 4722, level 12) and SSH brute force, a correlation rule firing on 3 failures from the same IP within 2 minutes (level 10).", "Configured Active Response (firewall-drop) on the brute-force rule, troubleshot an agent that was not executing responses, and verified that the attacking IP was blocked with iptables.", "Wrote two incident reports: findings, summary, who, what, when, where, why and how, and recommendations."],
+    lesson: "My first Guest-account rule had no parent rule, so Wazuh never evaluated it for Windows events: rules work as a tree. And when Active Response did not fire, testing each link of the chain (alert, manager configuration, agent logs, a manual block) showed the agent had not reloaded after the manager restart.",
+    skills: ["Detection engineering", "Correlation rules", "Active response", "File integrity monitoring", "Windows event analysis", "Troubleshooting", "Incident reporting"],
+    tech: ["Wazuh", "Sysmon", "FIM", "MITRE ATT&CK", "iptables", "Windows", "Linux", "VMware"],
+    deliv: ["Custom Wazuh rules: Guest account activation, SSH brute force", "SOC dashboard with three panels", "Two incident reports with recommendations", "Full project report (29 pages, French)"],
+    note: "Personal project, October to December 2026, following a 7-part Wazuh SOC analyst series, built and documented in my own environment." },
+  { id: "sentinel", g: "soc", flag: true, cat: "Security operations, cloud SIEM", title: "Cloud SOC & Incident Response with Microsoft Sentinel",
+    sum: "A deliberately vulnerable honeynet on Microsoft Azure, monitored with Microsoft Sentinel to detect, correlate and investigate real-world attacks.",
+    key: "Incident reports with MITRE ATT&CK mapping, built from real attacks",
+    goal: "Expose deliberately vulnerable machines to real-world attackers and practise the full SOC cycle on live data: detect, triage, investigate and report.",
+    flow: ["Vulnerable honeynet on Azure", "Log Analytics workspace", "Microsoft Sentinel: KQL analytics rules", "Alert triage and investigation", "Incident report with MITRE ATT&CK mapping"],
+    det: ["Deployed a deliberately vulnerable honeynet on Microsoft Azure to attract real-world attacks.", "Configured Microsoft Sentinel as SIEM and built KQL analytics rules to detect and correlate attacks.", "Triaged alerts and conducted incident investigations.", "Correlated indicators of compromise and mapped attacker techniques to MITRE ATT&CK.", "Documented findings in incident reports."],
+    skills: ["SIEM configuration", "Detection rules", "Alert triage", "Incident investigation", "Threat mapping", "Reporting"],
+    tech: ["Microsoft Sentinel", "Microsoft Azure", "KQL", "MITRE ATT&CK"],
+    deliv: ["KQL analytics rules", "Incident reports with MITRE ATT&CK mapping"] },
+  { id: "isms", g: "grc", flag: true, cat: "Governance, risk & compliance", title: "ISMS, Risk Assessment & Security Governance",
+    sum: "ISO 27001, 27002 and 27005 applied to a simulated organization, from compliance mapping to risk assessment and documented controls.",
+    key: "ISO 27005 risk assessment and documented ISO 27002 controls",
+    goal: "Apply the ISO 2700x family the way a GRC consultant would: understand the requirements, assess the risks, then choose and document the controls that address them.",
+    flow: ["ISO 27001 requirements mapping", "Risk assessment (ISO 27005)", "ISO 27002 controls", "Implementation and documentation"],
+    det: ["Mapped ISO 27001 compliance requirements.", "Conducted a risk assessment following ISO 27005.", "Implemented and documented ISO 27002 controls in a simulated organizational environment."],
+    skills: ["Compliance mapping", "Risk assessment", "Control selection", "Security documentation"],
+    tech: ["ISO 27001", "ISO 27002", "ISO 27005"],
+    deliv: ["ISO 27001 compliance mapping", "ISO 27005 risk assessment", "Documented ISO 27002 controls"],
+    note: "Academic project carried out in a simulated organizational environment." },
+  { id: "opensoc", g: "soc", cat: "Security operations, open-source SIEM", title: "Open-Source SOC Monitoring Platform",
+    sum: "Endpoint and network telemetry from Windows and Linux, centralized, visualized and correlated with open-source tools.",
+    key: "Detection rules and alert pipelines across endpoints and network",
+    goal: "Build a complete SOC stack from open-source tools, covering both endpoints and the network, without relying on a commercial SIEM.",
+    flow: [["Windows: Sysmon and Wazuh agent", "Linux: Wazuh agent", "Network: Suricata IDS"], "Wazuh: detection rules and alerts", "ELK Stack: centralization and dashboards", "Correlated multi-source alerts"],
+    det: ["Deployed and connected Wazuh agents on Windows and Linux endpoints.", "Installed Sysmon on Windows and configured the Wazuh agent to collect its events.", "Integrated Suricata and the ELK Stack to centralize and visualize logs.", "Created detection rules and alerting pipelines.", "Analysed and correlated logs from multiple sources to detect anomalies and potential threats."],
+    skills: ["Endpoint telemetry", "Network IDS", "Detection rules", "Log correlation", "Windows and Linux"],
+    tech: ["Wazuh", "Sysmon", "Suricata", "ELK Stack", "Windows", "Linux"] },
+  { id: "zabbix", g: "soc", cat: "Security monitoring, log analysis", title: "Security Auditing & Monitoring with ELK Stack and Zabbix",
+    sum: "A Linux and Windows lab watched two ways: ELK for security logs, Zabbix for system health and alerts, then cross-checked to confirm simulated attacks.",
+    key: "Simulated SSH brute force and /etc/passwd tampering, detected and cross-checked in ELK and Zabbix",
+    goal: "Build a monitoring and auditing setup for a mixed Linux and Windows network with open-source tools, then simulate attacks to check that each one is detected, alerted on and explained.",
+    flow: [["Kali Linux: Filebeat, Zabbix agent", "Windows: Winlogbeat, Sysmon, Zabbix Agent 2"], ["ELK: Logstash, Elasticsearch, Kibana", "Zabbix 6.0: items, triggers, alerts"], "Correlation of logs and metrics", "Mitigation plan"],
+    det: ["Deployed an ELK server behind an Nginx reverse proxy with authentication and TLS, with Elasticsearch restricted to localhost and a UFW firewall.", "Shipped logs from Kali Linux with Filebeat (system module) and from Windows with Winlogbeat, through a Logstash Beats pipeline.", "Installed a Zabbix 6.0 server (MariaDB, Apache) and Zabbix agents on Linux and Windows, linked to OS templates.", "Simulated attacks: SSH and Windows failed logins, PowerShell execution, registry and critical-file changes, CPU and memory exhaustion.", "Built Kibana dashboards for failed logins (Event ID 4625) by time, username and source IP, PowerShell activity (Event ID 4104) and Sysmon registry events (12, 13, 14).", "Created Zabbix items and triggers for failed SSH logins, CPU above 90%, memory and process count, plus a custom UserParameter watching /etc/passwd.", "Fixed agent connectivity by opening port 10050 with iptables and making the rule persistent.", "Correlated ELK log spikes with Zabbix alerts, and proposed mitigations: Wazuh FIM, fail2ban, account lockout GPO, JumpServer and OpenVPN."],
+    lesson: "Windows failed logins (Event ID 4625) were caught by ELK but not by the Zabbix log item in this setup. Logs and metrics each see things the other misses, which is why the two tools work best together.",
+    skills: ["Log pipelines", "Windows event analysis", "Alerting and triggers", "File integrity monitoring", "Correlation", "Mitigation planning"],
+    tech: ["ELK Stack", "Filebeat", "Winlogbeat", "Sysmon", "Zabbix", "Kali Linux", "Windows", "Nginx"],
+    deliv: ["Kibana dashboards for failed logins, PowerShell and registry activity", "Zabbix triggers and alerts", "Mitigation plan"],
+    note: "Academic project, Operating System Security course, ENSA Tangier, 2025." },
+  { id: "ransom", g: "mal", cat: "Malware analysis", title: "Ransomware Behaviour Analysis & Early Detection",
+    sum: "Static and dynamic analysis of ransomware samples in an isolated sandbox, and a Python detector that flags suspicious behaviour before encryption.",
+    key: "Python detector that flags ransomware behaviour before encryption",
+    goal: "Understand how ransomware behaves on a system, then use that knowledge to catch it early, before files are encrypted.",
+    flow: ["Ransomware samples", "Isolated sandbox", "Static and dynamic analysis", "Python behaviour detector", "Early alert before encryption"],
+    det: ["Conducted static and dynamic analysis of ransomware samples in an isolated sandbox.", "Designed a Python-based detector to flag suspicious behaviour prior to encryption, supporting early threat identification."],
+    skills: ["Static analysis", "Dynamic analysis", "Sandboxing", "Behavioural detection"],
+    tech: ["Python", "Sandbox"] },
+  { id: "android", g: "mal", cat: "Malware detection, machine learning", title: "Android Malware Detection Using Machine Learning",
+    sum: "Static features from Android APKs (permissions, API calls, intents) used to train and compare machine learning and deep learning classifiers.",
+    key: "About 98% detection accuracy",
+    goal: "Detect malicious Android applications without running them, using only what static analysis of the APK reveals.",
+    flow: ["Android APK files", "Static features: permissions, API calls, intents", "Preprocessing and class balancing", "SVM, KNN, MLP, GRU", "Model comparison"],
+    det: ["Extracted static features from Android APK files (permissions, API calls, intents) to build a malware detection dataset.", "Applied data preprocessing and class balancing techniques.", "Trained and evaluated SVM, KNN, MLP and GRU models.", "Achieved approximately 98% detection accuracy, with attention to reducing false negatives."],
+    skills: ["Static analysis", "Feature engineering", "Model evaluation", "Python"],
+    tech: ["Python", "Scikit-learn", "TensorFlow/Keras", "SVM", "KNN", "MLP", "GRU"],
+    note: "Academic project." }
+];
+const SHORT = { wazuhlab: "Wazuh SOC lab", sentinel: "Cloud SOC with Microsoft Sentinel", opensoc: "Open-source SOC platform", zabbix: "ELK and Zabbix monitoring", isms: "ISMS and risk assessment", android: "Android malware detection", ransom: "Ransomware analysis" };
+const XREF = { nevo: ["Internship at Nevo Technologies", "#experience"], caplogy: ["R&D internship at Caplogy", "#experience"], ebios: ["OpenClassrooms EBIOS RM training", "#education"] };
+const ref = r => SHORT[r] ? `<button class="chip" type="button" data-open="${r}">${esc(SHORT[r])}</button>` : `<a class="chip" href="${XREF[r][1]}">${esc(XREF[r][0])}</a>`;
+
+// ---- Hero: interactive security cycle ----
+const STAGES = [
+  { l: "Telemetry", i: "activity", d: "Collecting logs from endpoints, network and cloud, so there is something to detect on.", e: "Deployed Wazuh agents, Sysmon and file integrity monitoring on Windows and Linux, Filebeat and Winlogbeat, Suricata on the network, and a honeynet on Azure.", p: ["wazuhlab", "opensoc", "zabbix", "sentinel"] },
+  { l: "SIEM", i: "", d: "Centralizing events and turning them into alerts with detection rules.", e: "Wrote KQL analytics rules in Microsoft Sentinel, custom Wazuh rules including an SSH brute-force correlation rule, detection rules with ELK, and alert triggers in Zabbix.", p: ["wazuhlab", "sentinel", "opensoc", "zabbix"] },
+  { l: "Alert triage", i: "radar", d: "Separating real threats from noise and deciding what needs a closer look.", e: "Triaged alerts raised by real-world attacks against the Azure honeynet, and by attacks I simulated in my Wazuh lab.", p: ["sentinel", "wazuhlab"] },
+  { l: "Investigation", i: "search", d: "Correlating indicators to understand what an attacker did and how.", e: "Investigated incidents, correlated indicators of compromise, traced failed logons and SSH brute force in Wazuh, cross-checked ELK logs against Zabbix alerts, and analysed ransomware behaviour in a sandbox.", p: ["sentinel", "wazuhlab", "zabbix", "ransom"] },
+  { l: "Incident report", i: "file", d: "Documenting what happened and how it maps to known attacker techniques.", e: "Wrote incident reports with MITRE ATT&CK mapping, including reports that answer who, what, when, where, why and how, with recommendations.", p: ["wazuhlab", "sentinel"] },
+  { l: "Risk assessment", sub: "ISO 27005", i: "gauge", d: "Identifying what could go wrong, how likely it is and what it would cost.", e: "Conducted a risk assessment following ISO 27005, with EBIOS RM training.", p: ["isms", "ebios"] },
+  { l: "Security controls", sub: "ISO 27002", i: "shield", d: "Choosing the measures that bring each risk down to an acceptable level.", e: "Implemented and documented ISO 27002 controls, proposed technical mitigations such as Wazuh FIM, fail2ban and account lockout, and configured Wazuh Active Response to block an attacking IP.", p: ["isms", "zabbix", "wazuhlab"] },
+  { l: "ISMS", sub: "ISO 27001", i: "scale", d: "Keeping security managed over time: requirements, policies and compliance.", e: "Mapped ISO 27001 compliance requirements.", p: ["isms"] }
+];
+let cur = 1;
+const fig = document.getElementById("pipe"), svg = fig.querySelector("svg");
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const icoS = "fill:none;stroke:#C4B5FD;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round";
+const T = (x, y, t, o = {}) => `<text x="${x}" y="${y}" text-anchor="${o.a || "start"}" font-size="${o.fs || 14}" font-weight="${o.fw || 400}" fill="${o.c || "#A49BBE"}">${t}</text>`;
+const setStage = k => {
+  const ch = k !== cur; cur = k; const s = STAGES[k]; if (ch) replay(document.querySelector(".stage"));
+  document.getElementById("stLane").textContent = k < 5 ? "Security operations" : "Governance, risk & compliance";
+  document.getElementById("stName").textContent = s.l + (s.sub ? `, ${s.sub}` : "");
+  document.getElementById("stDesc").textContent = s.d;
+  document.getElementById("stEv").textContent = s.e;
+  document.getElementById("stProj").innerHTML = s.p.map(ref).join("");
+  svg.querySelectorAll(".nd").forEach(n => { const on = +n.dataset.n === k; n.classList.toggle("on", on); n.setAttribute("aria-pressed", on); });
+};
+const drawPipe = () => {
+  const W = fig.clientWidth, H = fig.clientHeight;
+  if (!W || !H) return;
+  const vert = W < 720, R = vert ? 26 : 36, r = vert ? 17 : 20;
+  let pos, loop, o = "";
+  if (!vert) {
+    const x0 = Math.max(96, W * .08), xR = W - x0, sp = xR - x0, yT = H * .34, yB = H * .7, c = 28, mid = (yT + yB) / 2;
+    pos = [0, .27, .52, .76, 1].map(f => [x0 + sp * f, yT]).concat([.8, .5, .2].map(f => [x0 + sp * f, yB]));
+    loop = `M${x0} ${yT}L${xR} ${yT}L${xR} ${yB - c}Q${xR} ${yB} ${xR - c} ${yB}L${x0 + c} ${yB}Q${x0} ${yB} ${x0} ${yB - c}Z`;
+    o += T(x0 - 22, yT - 72, "Security operations", { c: "#C4B5FD", fw: 500 }) + T(x0 - 22, yB + 92, "Governance, risk &amp; compliance", { c: "#C4B5FD", fw: 500 });
+    o += T(xR - 14, mid + 5, "Lessons learned", { a: "end", fs: 13 }) + T(x0 + 14, mid + 5, "Monitoring scope", { fs: 13 });
+  } else {
+    const x0 = 62, xL = 24, c = 16, st = 56, g0 = 66 + 4 * st + 88;
+    pos = [0, 1, 2, 3, 4].map(k => [x0, 66 + k * st]).concat([0, 1, 2].map(k => [x0, g0 + k * st]));
+    const y0 = pos[0][1], y1 = pos[7][1];
+    loop = `M${x0} ${y0}L${x0} ${y1}L${xL + c} ${y1}Q${xL} ${y1} ${xL} ${y1 - c}L${xL} ${y0 + c}Q${xL} ${y0} ${xL + c} ${y0}Z`;
+    o += T(x0 + 34, 30, "Security operations", { c: "#C4B5FD", fw: 500 }) + T(x0 + 34, g0 - 40, "Governance, risk &amp; compliance", { c: "#C4B5FD", fw: 500 });
+  }
+  const [sx, sy] = pos[1];
+  let h = `<defs><radialGradient id="glow"><stop offset="0" stop-color="#8B5CF6" stop-opacity=".36"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></radialGradient></defs>
+    <circle cx="${sx}" cy="${sy}" r="${R * 2.6}" fill="url(#glow)"/>
+    <path id="loop" d="${loop}" fill="none" stroke="#A78BFA" stroke-opacity=".55" stroke-width="1.75" stroke-linejoin="round"/>` + o;
+  if (!RM) h += [0, 1, 2].map(k => `<circle r="3.5" fill="#F1ECFF"><animateMotion dur="10s" begin="-${(k * 10 / 3).toFixed(2)}s" repeatCount="indefinite"><mpath href="#loop"/></animateMotion></circle>`).join("");
+  STAGES.forEach((s, k) => {
+    const [x, y] = pos[k], grc = k > 4, big = k === 1, rr = big ? R : r;
+    let g = `<g class="nd" data-n="${k}" style="--i:${k}" tabindex="0" role="button" aria-label="${s.l}${s.sub ? ", " + s.sub : ""}">`;
+    g += `<circle class="halo" cx="${x}" cy="${y}" r="${rr + 9}" fill="none" stroke="#C4B5FD" stroke-opacity=".35" stroke-width="6"/>`;
+    if (big) {
+      g += `<circle class="sh" cx="${x}" cy="${y}" r="${R}" fill="#1B1430" stroke="#8B5CF6" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="${R - 9}" fill="#241A40" stroke="#C4B5FD" stroke-opacity=".3" stroke-dasharray="3 4"/>`
+        + T(x, y + (vert ? 4 : 5), "SIEM", { a: "middle", fs: vert ? 12 : 15, fw: 600, c: "#F5F3FF" });
+      if (vert) g += T(x + R + 14, y + 5, "Correlation", { c: "#DDD6F3" });
+    } else {
+      g += grc ? `<rect class="sh" x="${x - r}" y="${y - r}" width="${2 * r}" height="${2 * r}" rx="10" fill="#211936" stroke="#C4B5FD" stroke-opacity=".6"/>`
+               : `<circle class="sh" cx="${x}" cy="${y}" r="${r}" fill="#211936" stroke="#A78BFA" stroke-opacity=".6"/>`;
+      g += `<use href="#i-${s.i}" x="${x - 9}" y="${y - 9}" width="18" height="18" style="${icoS}"/>`;
+      if (vert) g += grc ? `<text x="${x + 34}" y="${y + 5}" font-size="14" fill="#DDD6F3">${s.l}<tspan fill="#A49BBE" font-size="13" dx="8">${s.sub}</tspan></text>` : T(x + 34, y + 5, s.l, { c: "#DDD6F3" });
+      else g += grc ? T(x, y + 44, s.l, { a: "middle", c: "#DDD6F3" }) + T(x, y + 63, s.sub, { a: "middle", fs: 13 }) : T(x, y - 32, s.l, { a: "middle", c: "#DDD6F3" });
+    }
+    h += g + `</g>`;
+  });
+  svg.innerHTML = h;
+  setStage(cur);
+};
+svg.addEventListener("click", e => { const n = e.target.closest(".nd"); if (n) setStage(+n.dataset.n); });
+svg.addEventListener("keydown", e => { const n = e.target.closest(".nd"); if (n && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); setStage(+n.dataset.n); } });
+const pipeObs = new ResizeObserver(drawPipe);
+pipeObs.observe(fig);
+drawPipe();
+
+// ---- Skills with evidence ----
+const SKILLS = [
+  { t: "Security operations & SIEM", i: "shield", main: true, s: [["Microsoft Sentinel", ["sentinel"]], ["KQL", ["sentinel"]], ["Wazuh", ["wazuhlab", "opensoc"]], ["ELK Stack", ["opensoc", "zabbix"]], ["Zabbix", ["zabbix"]], ["Filebeat, Winlogbeat", ["zabbix"]], ["Alert triage", ["sentinel"]], ["Log analysis", ["opensoc", "sentinel", "zabbix"]], ["Windows event analysis", ["wazuhlab", "zabbix"]], ["Incident investigation", ["sentinel", "wazuhlab"]], ["MITRE ATT&CK", ["sentinel", "wazuhlab"]], ["Custom detection rules", ["wazuhlab"]], ["Active response", ["wazuhlab"]]] },
+  { t: "Governance, risk & compliance", i: "scale", main: true, s: [["ISO 27001", ["isms"]], ["ISO 27002", ["isms"]], ["ISO 27005", ["isms"]], ["EBIOS RM", ["ebios"]], ["NIST"], ["GDPR"], ["Risk assessment", ["isms"]], ["Compliance mapping", ["isms"]], ["Security controls", ["isms"]]] },
+  { t: "Malware analysis & R&D", i: "bug", s: [["Static and dynamic analysis", ["ransom"]], ["Sandboxing", ["ransom"]], ["Behavioural detection", ["ransom"]], ["ML-based detection", ["android"]], ["Applied cryptography", ["caplogy"]], ["Encryption", ["nevo", "caplogy"]]] },
+  { t: "Network security", i: "network", s: [["Suricata", ["opensoc"]], ["IDS/IPS", ["opensoc"]], ["Network traffic analysis"], ["Wireshark"], ["Nmap"], ["Nessus"], ["TCP/IP, DNS, TLS"]] },
+  { t: "Systems & PKI", i: "server", s: [["Sysmon", ["wazuhlab", "opensoc", "zabbix"]], ["Windows", ["wazuhlab", "opensoc", "zabbix", "nevo"]], ["Linux", ["wazuhlab", "opensoc", "zabbix", "nevo"]], ["File integrity monitoring", ["wazuhlab", "zabbix"]], ["Windows Server"], ["VMware", ["nevo"]], ["PKI", ["nevo"]], ["X.509 certificates", ["nevo"]]] },
+  { t: "Scripting & cloud", i: "terminal", s: [["Python", ["android", "ransom"]], ["PowerShell"], ["Git"], ["Microsoft Azure", ["sentinel"]]] }
+];
+const sg = document.getElementById("skillGrid"), used = document.getElementById("used");
+sg.innerHTML = SKILLS.map((k, ki) => `<div class="sk${k.main ? " main" : ""}"><h3>${use(k.i)}${esc(k.t)}</h3><ul class="tags">${k.s.map((s, j) =>
+  s[1] ? `<li class="has"><button type="button" data-k="${ki}" data-j="${j}">${esc(s[0])}</button></li>` : `<li>${esc(s[0])}</li>`).join("")}</ul></div>`).join("");
+sg.addEventListener("click", e => {
+  const b = e.target.closest("button[data-k]"); if (!b) return;
+  const s = SKILLS[b.dataset.k].s[b.dataset.j];
+  sg.querySelectorAll("li.sel").forEach(l => l.classList.remove("sel"));
+  b.parentElement.classList.add("sel");
+  used.innerHTML = `<span><strong>${esc(s[0])}</strong>, used in</span>${s[1].map(ref).join("")}`;
+});
+
+// ---- Project cards, filters and visuals ----
+const L = "#C4B5FD", V = "#8B5CF6";
+const VIS = {
+  wazuhlab: () => `<rect x="18" y="34" width="62" height="28" rx="6" fill="#211936" stroke="${L}" stroke-opacity=".5"/><text x="49" y="52" text-anchor="middle" font-size="11" fill="${L}">Windows</text>
+    <rect x="18" y="98" width="62" height="28" rx="6" fill="#211936" stroke="${L}" stroke-opacity=".5"/><text x="49" y="116" text-anchor="middle" font-size="11" fill="${L}">Linux</text>
+    <path d="M80 48C104 48 108 80 128 80M80 112C104 112 108 80 128 80" stroke="${L}" stroke-opacity=".45" fill="none" stroke-dasharray="4 5"/>
+    <polygon points="152,54 175,67 175,93 152,106 129,93 129,67" fill="#2A1F47" stroke="${V}" stroke-width="1.5"/><text x="152" y="84" text-anchor="middle" font-size="11" font-weight="600" fill="#F5F3FF">Wazuh</text>
+    <path d="M175 80H198" stroke="${V}" stroke-width="2"/><rect x="198" y="66" width="42" height="28" rx="6" fill="#2E2250" stroke="${V}"/><text x="219" y="85" text-anchor="middle" font-size="13" font-weight="600" fill="${L}">≥ 3</text>
+    <path d="M240 80H262" stroke="${V}" stroke-width="2"/><g class="pl"><circle cx="282" cy="80" r="18" fill="${V}" fill-opacity=".15" stroke="${V}" stroke-width="1.5"/><path d="M269.3 67.3L294.7 92.7" stroke="${L}" stroke-width="2.5" stroke-linecap="round"/></g>`,
+  sentinel: () => {
+    let a = "";
+    [44, 80, 116].forEach(y => { a += `<circle cx="34" cy="${y}" r="4" fill="${L}" opacity=".7"/><path d="M42 ${y} C80 ${y} 92 80 128 80" stroke="${L}" stroke-opacity=".45" stroke-dasharray="4 5" fill="none"/>`; });
+    return `<g transform="translate(118 16) scale(5.4)"><path d="M17.5 19H9a7 7 0 1 1 6.7-9h1.8a4.5 4.5 0 1 1 0 9Z" fill="#211936" stroke="${L}" stroke-opacity=".55" vector-effect="non-scaling-stroke" stroke-width="1.5"/></g>
+      ${a}<rect x="158" y="70" width="30" height="24" rx="6" fill="#2A1F47" stroke="${V}" stroke-width="1.5"/><path d="M165 78h16M165 86h10" stroke="${L}" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M244 84H262" stroke="${V}" stroke-width="2"/><circle cx="282" cy="84" r="18" fill="none" stroke="${V}" stroke-width="1.5"/><circle class="pl" cx="282" cy="84" r="9" fill="${V}" fill-opacity=".35" stroke="${L}" stroke-opacity=".6"/>`;
+  },
+  opensoc: () => {
+    let a = "", s = "";
+    [34, 70, 106].forEach(y => { a += `<rect x="24" y="${y}" width="40" height="24" rx="6" fill="#211936" stroke="${L}" stroke-opacity=".5"/><path d="M32 ${y + 9}h20M32 ${y + 15}h12" stroke="${L}" stroke-opacity=".6" stroke-linecap="round"/><path d="M64 ${y + 12} C100 ${y + 12} 106 80 136 80" stroke="${L}" stroke-opacity=".4" fill="none"/>`; });
+    [0, 1, 2].forEach(k => { s += `<rect x="${206 + k * 6}" y="${46 + k * 24}" width="84" height="20" rx="6" fill="${k === 0 ? "#2E2250" : "#251B40"}" stroke="${k === 0 ? V : L}" stroke-opacity="${k === 0 ? 1 : .45}"/>`; });
+    return `${a}<circle cx="154" cy="80" r="18" fill="#2A1F47" stroke="${V}" stroke-width="1.5"/><circle class="pl" cx="154" cy="80" r="6" fill="${L}" opacity=".8"/><path d="M172 80H204" stroke="${V}" stroke-width="2"/>${s}`;
+  },
+  isms: () => {
+    let g = "";
+    for (let r = 0; r < 5; r++) for (let c = 0; c < 5; c++) {
+      const v = (c + (4 - r)) / 8;
+      g += `<rect x="${104 + c * 24}" y="${22 + r * 24}" width="20" height="20" rx="4" fill="${V}" fill-opacity="${(0.08 + v * 0.62).toFixed(2)}" stroke="${L}" stroke-opacity="${v > .8 ? .8 : .15}"${v > .8 ? ' class="hot"' : ""}/>`;
+    }
+    return `<path d="M92 18V146H232" stroke="${L}" stroke-opacity=".35" fill="none"/>${g}`;
+  },
+  zabbix: () => {
+    let l = "";
+    [62, 40, 78, 50, 70, 44].forEach((w, i) => { const hit = i === 1 || i === 3; l += `<rect x="24" y="${30 + i * 18}" width="${w}" height="8" rx="4" fill="${hit ? V : L}" fill-opacity="${hit ? .9 : .4}"/>`; });
+    const pts = "130,112 150,108 170,114 190,106 210,110 224,72 234,38 244,74 260,108 280,104 300,110";
+    return `${l}<path d="M126 22V140H304" stroke="${L}" stroke-opacity=".35" fill="none"/><path d="M126 58H304" stroke="${L}" stroke-opacity=".6" stroke-dasharray="5 5"/>
+      <polyline points="${pts}" fill="none" stroke="${V}" stroke-width="2.5" stroke-linejoin="round"/><circle class="pl" cx="234" cy="38" r="12" fill="${V}" fill-opacity=".2"/><circle cx="234" cy="38" r="5" fill="${L}"/>`;
+  },
+  ransom: () => {
+    let f = "";
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) {
+      const x = 40 + c * 34, y = 30 + r * 38, hit = (r === 1 && c > 1) || (r === 2 && c === 3);
+      f += `<path d="M${x} ${y}h16l8 8v20h-24z" fill="${hit ? "#3A2766" : "#211936"}" stroke="${hit ? V : L}" stroke-opacity="${hit ? 1 : .45}"/>`;
+    }
+    return `${f}<path d="M190 18V142" stroke="${V}" stroke-width="2"/><path class="gl" d="M190 18V142" stroke="${L}" stroke-opacity=".25" stroke-width="10"/>
+      <g transform="translate(222 50) scale(2.6)"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z" fill="#2A1F47" stroke="${L}" stroke-width=".6"/><path d="m9 12 2 2 4-4" fill="none" stroke="${L}" stroke-width=".8" stroke-linecap="round"/></g>`;
+  },
+  android: () => {
+    let s = 7, b = "", e = "";
+    const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
+    for (let i = 0; i < 8; i++) b += `<rect x="28" y="${22 + i * 15}" width="${(18 + rnd() * 58).toFixed(0)}" height="6" rx="3" fill="${L}" fill-opacity=".5"/>`;
+    const l1 = [38, 66, 94, 122], l2 = [52, 80, 108];
+    l1.forEach(y => l2.forEach(z => e += `<path d="M158 ${y}L212 ${z}" stroke="${L}" stroke-opacity=".18"/>`));
+    l2.forEach(z => e += `<path d="M212 ${z}L270 80" stroke="${L}" stroke-opacity=".3"/>`);
+    return `${b}<path d="M118 22v120" stroke="${L}" stroke-opacity=".3" stroke-dasharray="3 5"/>${e}${l1.map(y => `<circle cx="158" cy="${y}" r="7" fill="#251B40" stroke="${L}" stroke-opacity=".6"/>`).join("")}${l2.map(z => `<circle cx="212" cy="${z}" r="7" fill="#251B40" stroke="${L}" stroke-opacity=".6"/>`).join("")}<circle class="pl" cx="272" cy="80" r="11" fill="${V}" fill-opacity=".4" stroke="${V}" stroke-width="1.5"/>`;
+  }
+};
+const repoLink = (p, cls) => REPOS[p.id] ? `<a class="btn sec ${cls}" href="${esc(REPOS[p.id])}" target="_blank" rel="noopener">${use("github")}View on GitHub</a>` : "";
+const repLink = (p, cls) => REPORTS[p.id] ? `<a class="btn sec ${cls}" href="${esc(REPORTS[p.id])}" target="_blank" rel="noopener">${use("file")}Full report (PDF)</a>` : "";
+const grid = document.getElementById("projGrid");
+grid.innerHTML = PROJECTS.map(p => `
+  <article class="pc${p.flag ? " flag" : ""}" data-id="${p.id}" data-g="${p.g}" style="view-transition-name:pc-${p.id}">
+    <div class="viz"><svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${VIS[p.id]()}</svg></div>
+    <div class="pb">
+      <span class="cat">${esc(p.cat)}</span>
+      <h3>${esc(p.title)}</h3>
+      <p>${esc(p.sum)}</p>
+      <div class="key">${use("target")}<span>${esc(p.key)}</span></div>
+      ${tags(p.tech)}
+      <div class="pa"><button class="btn pri sm" type="button" data-open="${p.id}">Read the case study</button>${repoLink(p, "sm")}${repLink(p, "sm")}</div>
+    </div>
+  </article>`).join("");
+const FILTERS = [["all", "All"], ["soc", "Security operations"], ["grc", "GRC"], ["mal", "Malware analysis"]];
+const filt = document.getElementById("filt");
+filt.innerHTML = FILTERS.map(([k, l]) => `<button type="button" data-f="${k}" aria-pressed="${k === "all"}">${l}<span>${k === "all" ? PROJECTS.length : PROJECTS.filter(p => p.g === k).length}</span></button>`).join("");
+const applyF = f => {
+  const cards = [...grid.children], vis = cards.filter(c => f === "all" || c.dataset.g === f);
+  cards.forEach(c => { c.hidden = !vis.includes(c); c.classList.toggle("wide", f === "all" ? ["wazuhlab"].includes(c.dataset.id) : (vis.length % 2 === 1 && c === vis[0])); });
+  filt.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === f));
+};
+filt.addEventListener("click", e => { const b = e.target.closest("button[data-f]"); if (b) swapF(b.dataset.f); });
+applyF("all");
+
+// ---- Case study dialog ----
+const dlg = document.getElementById("dlg");
+const flowHTML = f => `<div class="flow">${f.map(s => Array.isArray(s) ? `<div class="fs grp">${s.map(x => `<span>${esc(x)}</span>`).join("")}</div>` : `<div class="fs">${esc(s)}</div>`).join(`<span class="fa">${use("chev")}</span>`)}</div>`;
+const openP = id => {
+  const p = PROJECTS.find(x => x.id === id);
+  if (!p) return;
+  document.getElementById("dCat").textContent = p.cat;
+  document.getElementById("dTitle").textContent = p.title;
+  document.getElementById("dBody").innerHTML = `
+    <div><h4>Goal</h4><p>${esc(p.goal)}</p></div>
+    <div><h4>Architecture</h4>${flowHTML(p.flow)}</div>
+    <div><h4>What I did</h4><ol>${p.det.map(d => `<li>${esc(d)}</li>`).join("")}</ol></div>
+    ${p.lesson ? `<div><h4>What I learned</h4><p>${esc(p.lesson)}</p></div>` : ""}
+    ${p.deliv ? `<div><h4>Deliverables</h4><ul class="lst">${p.deliv.map(d => `<li>${esc(d)}</li>`).join("")}</ul></div>` : ""}
+    <div><h4>Skills demonstrated</h4>${tags(p.skills)}</div>
+    <div><h4>Technologies</h4>${tags(p.tech)}</div>
+    ${p.note ? `<p class="note">${esc(p.note)}</p>` : ""}
+    ${REPOS[p.id] || REPORTS[p.id] ? `<div class="pa">${repoLink(p, "")}${repLink(p, "")}</div>` : ""}`;
+  clearTimeout(dlg._t); dlg.classList.remove("closing");
+  [...document.getElementById("dBody").children].forEach((c, k) => c.style.setProperty("--i", Math.min(k, 8)));
+  dlg.querySelectorAll(".flow>*").forEach((c, k) => c.style.setProperty("--j", k));
+  if (dlg.showModal) { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute("open", "");
+  dlg.scrollTop = 0;
+};
+const closeP = () => {
+  if (!dlg.open) return;
+  const done = () => { dlg.classList.remove("closing"); if (dlg.close) dlg.close(); else dlg.removeAttribute("open"); };
+  if (!MO) return done();
+  dlg.classList.add("closing"); clearTimeout(dlg._t); dlg._t = setTimeout(done, 190);
+};
+document.addEventListener("click", e => { const b = e.target.closest("[data-open]"); if (b) openP(b.dataset.open); });
+document.getElementById("dClose").addEventListener("click", closeP);
+dlg.addEventListener("click", e => { if (e.target === dlg) closeP(); });
+
+// ---- Links that depend on settings ----
+document.querySelectorAll("[data-gh]").forEach(a => { if (GITHUB_PROFILE) a.href = GITHUB_PROFILE; else a.style.display = "none"; });
+if (GITHUB_PROFILE) document.getElementById("ghText").textContent = GITHUB_PROFILE.replace(/^https?:\/\//, ""); else document.querySelector("[data-gh-row]").style.display = "none";
+document.querySelectorAll("[data-cv]").forEach(a => { if (CV_FILE) a.href = CV_FILE; else a.style.display = "none"; });
+
+// ---- Navigation: menu, active section, progress ----
+const nav = document.getElementById("nav"), menu = document.getElementById("menu"), links = document.getElementById("links");
+menu.addEventListener("click", () => { const o = nav.classList.toggle("open"); menu.setAttribute("aria-expanded", o); menu.setAttribute("aria-label", o ? "Close menu" : "Open menu"); });
+links.addEventListener("click", e => { if (e.target.closest("a")) { nav.classList.remove("open"); menu.setAttribute("aria-expanded", "false"); } });
+const secObs = new IntersectionObserver(es => es.forEach(en => {
+  if (!en.isIntersecting) return;
+  links.querySelectorAll("a").forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === "#" + en.target.id));
+}), { rootMargin: "-45% 0px -50% 0px" });
+["home", "about", "skills", "projects", "experience", "contact"].forEach(id => secObs.observe(document.getElementById(id)));
+const prog = document.getElementById("prog");
+let ticking = false;
+addEventListener("scroll", () => {
+  if (ticking) return; ticking = true;
+  requestAnimationFrame(() => { const m = document.documentElement.scrollHeight - innerHeight; prog.style.width = (m > 0 ? scrollY / m * 100 : 0) + "%"; ticking = false; });
+}, { passive: true });
+
+// ---- Copy email ----
+const cp = document.getElementById("copy");
+cp.addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText("aoudacht.imane1@gmail.com"); cp.textContent = "Copied"; }
+  catch (err) { cp.textContent = "Select to copy"; }
+  setTimeout(() => cp.textContent = "Copy", 2200);
+});
+// ---- Motion: hero, guided tour, reveals, nav indicator, cards, timeline ----
+setTimeout(() => fig.classList.remove("boot"), MO ? 2900 : 0);
+
+// Rotating role line
+const rot = document.getElementById("rot");
+const ROLES = ["Security Operations & GRC", "Threat detection & response", "Incident investigation", "Risk assessment & compliance"];
+let ri = 0;
+if (MO) setInterval(() => {
+  if (document.hidden) return;
+  rot.classList.add("out");
+  setTimeout(() => {
+    ri = (ri + 1) % ROLES.length; rot.textContent = ROLES[ri];
+    rot.classList.remove("out"); rot.classList.add("pre"); void rot.offsetWidth; rot.classList.remove("pre");
+  }, 380);
+}, 3600);
+
+// Stage panel keeps the height of its tallest stage, so nothing below it jumps
+const stg = document.querySelector(".stage"), sbar = document.getElementById("stBar"), tour = document.getElementById("tour"), pipeBox = document.querySelector(".pipe");
+const fitStage = () => {
+  const ids = ["stLane", "stName", "stDesc", "stEv"].map(i => document.getElementById(i)), pj = document.getElementById("stProj");
+  const keep = ids.map(e => e.textContent), kp = pj.innerHTML;
+  stg.classList.remove("sw"); stg.style.minHeight = "";
+  let m = 0;
+  STAGES.forEach((s, k) => {
+    ids[0].textContent = k < 5 ? "Security operations" : "Governance, risk & compliance";
+    ids[1].textContent = s.l + (s.sub ? `, ${s.sub}` : ""); ids[2].textContent = s.d; ids[3].textContent = s.e;
+    pj.innerHTML = s.p.map(ref).join("");
+    m = Math.max(m, stg.offsetHeight);
+  });
+  ids.forEach((e, i) => e.textContent = keep[i]); pj.innerHTML = kp;
+  stg.style.minHeight = m + "px";
+};
+fitStage();
+if (document.fonts) document.fonts.ready.then(fitStage);
+let fitT = 0;
+addEventListener("resize", () => { clearTimeout(fitT); fitT = setTimeout(fitStage, 200); });
+
+// Guided tour: walks through the cycle until the visitor takes over
+const DUR = 5000;
+let auto = false, hov = false, seen = true, elT = 0, last = 0, raf = 0;
+const loopA = t => {
+  if (!auto) { raf = 0; return; }
+  const dt = Math.max(0, Math.min(100, t - last)); last = t;
+  if (seen && !hov && !document.hidden && !dlg.open) {
+    elT += dt;
+    if (elT >= DUR) { elT = 0; setStage((cur + 1) % STAGES.length); }
+    sbar.style.transform = `scaleX(${(elT / DUR).toFixed(4)})`;
+  }
+  raf = requestAnimationFrame(loopA);
+};
+const setAuto = on => {
+  auto = on; elT = 0; sbar.style.transform = "scaleX(0)";
+  stg.classList.toggle("auto", on);
+  stg.setAttribute("aria-live", on ? "off" : "polite");
+  tour.textContent = on ? "Pause the tour" : "Play the tour";
+  if (on && !raf) { last = performance.now(); raf = requestAnimationFrame(loopA); }
+};
+if (MO) {
+  tour.hidden = false;
+  tour.addEventListener("click", () => { const on = !auto; setAuto(on); if (on) { hov = false; setStage((cur + 1) % STAGES.length); } });
+  svg.addEventListener("click", e => { if (e.target.closest(".nd")) setAuto(false); });
+  svg.addEventListener("keydown", e => { if (e.target.closest(".nd") && (e.key === "Enter" || e.key === " ")) setAuto(false); });
+  pipeBox.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") hov = true; });
+  pipeBox.addEventListener("pointerleave", () => { hov = false; });
+  pipeBox.addEventListener("focusin", e => { if (e.target !== tour) hov = true; });
+  pipeBox.addEventListener("focusout", () => { hov = false; });
+  const pipeSeen = new IntersectionObserver(es => es.forEach(en => { seen = en.intersectionRatio > .3; }), { threshold: [0, .3, .6] });
+  pipeSeen.observe(pipeBox);
+  setAuto(true);
+}
+
+// Skill evidence panel animates its new content
+sg.addEventListener("click", e => { if (e.target.closest("button[data-k]")) replay(used); });
+
+// Sections rise into view once, in reading order
+if (MO && "IntersectionObserver" in window) {
+  const items = [...document.querySelectorAll(".head>*, .about>div:first-child>*, .facts>div, .sk, .used, .filt, .pc, .job, .ed, .cgrid>div, .clist li")];
+  const revObs = new IntersectionObserver(es => {
+    es.filter(en => en.isIntersecting).map(en => en.target)
+      .sort((a, b) => (a.compareDocumentPosition(b) & 4) ? -1 : 1)
+      .forEach((t, k) => {
+        const d = Math.min(k, 6) * 80;
+        t.style.setProperty("--d", d + "ms"); t.classList.add("in"); revObs.unobserve(t);
+        setTimeout(() => { t.classList.remove("rv", "in"); t.style.removeProperty("--d"); }, 900 + d);
+      });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: .12 });
+  items.forEach(t => { t.classList.add("rv"); revObs.observe(t); });
+  addEventListener("beforeprint", () => items.forEach(t => t.classList.remove("rv")));
+}
+
+// Sliding indicator under the current section in the navigation
+const nv = document.querySelector(".nav nav"), ink = document.createElement("span");
+ink.className = "ink"; ink.setAttribute("aria-hidden", "true"); nv.appendChild(ink); nav.classList.add("has-ink");
+const moveInk = () => {
+  const a = links.querySelector('a[aria-current="true"]');
+  if (!a || !a.offsetWidth) { ink.style.opacity = 0; return; }
+  ink.style.cssText = `opacity:1;width:${a.offsetWidth}px;height:${a.offsetHeight}px;transform:translate(${a.offsetLeft}px,${a.offsetTop}px)`;
+};
+const inkObs = new MutationObserver(moveInk);
+inkObs.observe(links, { subtree: true, attributes: true, attributeFilter: ["aria-current"] });
+addEventListener("resize", moveInk);
+if (document.fonts) document.fonts.ready.then(moveInk);
+
+// Project cards: light follows the pointer, slight tilt
+if (MO && FINE) {
+  grid.addEventListener("pointermove", e => {
+    const c = e.target.closest(".pc"); if (!c) return;
+    const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height, a = c.classList.contains("wide") ? 1.5 : 3;
+    c.style.setProperty("--mx", (x * 100).toFixed(1) + "%"); c.style.setProperty("--my", (y * 100).toFixed(1) + "%");
+    c.style.transform = `perspective(1100px) rotateX(${((.5 - y) * a).toFixed(2)}deg) rotateY(${((x - .5) * a).toFixed(2)}deg) translateY(-3px)`;
+  });
+  grid.addEventListener("pointerout", e => { const c = e.target.closest(".pc"); if (c && !c.contains(e.relatedTarget)) c.style.transform = ""; });
+}
+
+// Filters: cards glide to their new places
+const swapF = f => {
+  if (!MO) return applyF(f);
+  if (document.startViewTransition) { try { document.startViewTransition(() => applyF(f)); return; } catch (err) { /* fall through */ } }
+  applyF(f);
+  [...grid.children].filter(c => !c.hidden).forEach((c, k) => { c.style.setProperty("--d", Math.min(k, 6) * 60 + "ms"); replay(c, "pop"); });
+};
+
+// Case study dialog closes with an animation, also on Escape
+dlg.addEventListener("cancel", e => { if (MO) { e.preventDefault(); closeP(); } });
+
+// Experience timeline fills as you read
+const tl = document.querySelector(".tl"), jobs = [...tl.querySelectorAll(".job")];
+const tlUpd = () => {
+  const r = tl.getBoundingClientRect(), v = innerHeight * .72;
+  tl.style.setProperty("--tl", Math.min(1, Math.max(0, (v - r.top) / r.height)).toFixed(3));
+  jobs.forEach(j => j.classList.toggle("lit", j.getBoundingClientRect().top + 10 < v));
+};
+if (MO) {
+  let tlT = false;
+  addEventListener("scroll", () => { if (tlT) return; tlT = true; requestAnimationFrame(() => { tlUpd(); tlT = false; }); }, { passive: true });
+  tlUpd();
+} else { tl.style.setProperty("--tl", 1); jobs.forEach(j => j.classList.add("lit")); }
+
+// Soft light that follows the pointer
+if (MO && FINE) {
+  const gl = document.getElementById("glow");
+  let gx = innerWidth / 2, gy = innerHeight / 3, tx = gx, ty = gy, gr = 0;
+  const step = () => {
+    gx += (tx - gx) * .12; gy += (ty - gy) * .12;
+    gl.style.transform = `translate3d(${gx.toFixed(1)}px,${gy.toFixed(1)}px,0)`;
+    gr = Math.abs(tx - gx) + Math.abs(ty - gy) > .5 ? requestAnimationFrame(step) : 0;
+  };
+  addEventListener("pointermove", e => { if (e.pointerType !== "mouse") return; tx = e.clientX; ty = e.clientY; gl.classList.add("on"); if (!gr) gr = requestAnimationFrame(step); }, { passive: true });
+  document.documentElement.addEventListener("mouseleave", () => gl.classList.remove("on"));
+}
+}
+</script>
+</body>
+</html>
